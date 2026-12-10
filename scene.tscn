@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://su0umn1wl6qh"]
+
+[ext_resource type="PackedScene" uid="uid://bhv18upm8lo3e" path="res://model/vehicle/player/x7.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://daribbgid6gu1" path="res://model/rims/rim8 x7 Standard.glb" id="2_3253y"]
+[ext_resource type="PackedScene" uid="uid://c61xfj8iy1ltj" path="res://model/rims/tyre/defaultTyre.glb" id="3_u3cyc"]
+
+[node name="VehicleBody3D" type="VehicleBody3D" unique_id=1786138764]
+
+[node name="x7" parent="." unique_id=307660945 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.955, 0, 0)
+
+[node name="wheelFrontLeft" type="VehicleWheel3D" parent="." unique_id=1962045588]
+
+[node name="wheelFrontLeftLoc" type="Node3D" parent="wheelFrontLeft" unique_id=785928728]
+transform = Transform3D(0.55, 0, 0, 0, -2.4041263e-08, -0.55, 0, 0.55, -2.4041263e-08, -2.4225206, -1.0480053, 1.6494501)
+
+[node name="rim8 x7 Standard" parent="wheelFrontLeft/wheelFrontLeftLoc" unique_id=2062909325 instance=ExtResource("2_3253y")]
+
+[node name="tire default" parent="wheelFrontLeft/wheelFrontLeftLoc" unique_id=1119966059 instance=ExtResource("3_u3cyc")]
+
+[node name="wheelFrontRight" type="VehicleWheel3D" parent="." unique_id=545201740]
+
+[node name="wheelFrontRightLoc" type="Node3D" parent="wheelFrontRight" unique_id=1571298307]
+transform = Transform3D(0.55, 0, 0, 0, -2.4041263e-08, 0.55, 0, -0.55, -2.4041263e-08, -2.423, -1.048, -1.649)
+
+[node name="rim8 x7 Standard" parent="wheelFrontRight/wheelFrontRightLoc" unique_id=1357132619 instance=ExtResource("2_3253y")]
+
+[node name="tire default" parent="wheelFrontRight/wheelFrontRightLoc" unique_id=943155649 instance=ExtResource("3_u3cyc")]
+
+[node name="wheelRearLeft" type="VehicleWheel3D" parent="." unique_id=728464272]
+
+[node name="wheelRearLeftLoc" type="Node3D" parent="wheelRearLeft" unique_id=2077880175]
+transform = Transform3D(0.55, 0, 0, 0, -2.4041263e-08, -0.55, 0, 0.55, -2.4041263e-08, 2.545392, -1.0480053, 1.6494501)
+
+[node name="rim8 x7 Standard" parent="wheelRearLeft/wheelRearLeftLoc" unique_id=2082474648 instance=ExtResource("2_3253y")]
+
+[node name="tire default" parent="wheelRearLeft/wheelRearLeftLoc" unique_id=1499118390 instance=ExtResource("3_u3cyc")]
+
+[node name="wheelRearRight" type="VehicleWheel3D" parent="." unique_id=1011805237]
+
+[node name="wheelRearRightLoc" type="Node3D" parent="wheelRearRight" unique_id=1243911901]
+transform = Transform3D(0.55, 0, 0, 0, -2.4041263e-08, 0.55, 0, -0.55, -2.4041263e-08, 2.5449126, -1.048, -1.649)
+
+[node name="rim8 x7 Standard" parent="wheelRearRight/wheelRearRightLoc" unique_id=237736503 instance=ExtResource("2_3253y")]
+
+[node name="tire default" parent="wheelRearRight/wheelRearRightLoc" unique_id=731952341 instance=ExtResource("3_u3cyc")]
