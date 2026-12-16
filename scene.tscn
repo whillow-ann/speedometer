@@ -2,12 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://bhv18upm8lo3e" path="res://model/vehicle/player/x7.glb" id="1_ulcgi"]
 [ext_resource type="PackedScene" uid="uid://daribbgid6gu1" path="res://model/rims/rim8 x7 Standard.glb" id="2_3253y"]
+[ext_resource type="PackedScene" uid="uid://b5dc1mikndl63" path="res://model/vehicle/player/x7Coli.glb" id="2_u3cyc"]
 [ext_resource type="PackedScene" uid="uid://c61xfj8iy1ltj" path="res://model/rims/tyre/defaultTyre.glb" id="3_u3cyc"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_m7jmp"]
+points = PackedVector3Array(-1.3833935, -1.0289898, -2.0194738, -1.4987291, -1.3559726, -1.7328653, -1.5234694, -0.19088718, 1.6138959, 5.323617, -1.3085124, 1.7535341, 5.8821697, 0.088635415, -1.7398007, 2.2293756, 0.76039803, -0.89383066, 5.4636927, -1.3085124, -1.7398007, -1.1041172, -1.4482738, 1.8931723, -1.1041172, -0.051125884, -1.7398007, 3.4658072, 0.787966, 0.9318881, 5.8821697, 0.088635415, 1.7535341, 6.410844, -0.73078537, 0.88022375, 6.301522, 0.22839671, -1.1808512, -2.0789492, -1.3730422, -0.97483397, 5.183541, -0.609706, 2.0332072, -1.1041172, -1.4482738, -1.8794389, 5.323617, -0.609706, -2.0194738, 1.9897329, 0.763735, 0.5489833, -0.8298864, -0.32423058, 1.860305, -1.8027458, -0.3301834, -1.4601276, -2.080535, -1.3734634, 0.988939, 6.301522, 0.22839671, 1.1945846, 3.60994, 0.80249316, -0.8056669, 5.323617, 0.088635415, -1.8794389, 6.059921, -1.0887185, -1.2035367, -1.2433176, -1.0289898, 2.0332072, -1.3833935, -0.051125884, -0.6219018, -1.8027458, -0.3301834, 1.473861, -1.1041172, -0.051125884, 1.6138959, 3.7148702, -1.2638681, -1.9331603, 3.7148707, -1.2638683, 1.9468942, 6.413358, -0.7310603, -0.867001)
 
 [node name="VehicleBody3D" type="VehicleBody3D" unique_id=1786138764]
 
 [node name="x7" parent="." unique_id=307660945 instance=ExtResource("1_ulcgi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.955, 0, 0)
+
+[node name="collision" parent="x7" unique_id=1881056810 instance=ExtResource("2_u3cyc")]
+visible = false
 
 [node name="wheelFrontLeft" type="VehicleWheel3D" parent="." unique_id=1962045588]
 
@@ -44,3 +51,9 @@ transform = Transform3D(0.55, 0, 0, 0, -2.4041263e-08, 0.55, 0, -0.55, -2.404126
 [node name="rim8 x7 Standard" parent="wheelRearRight/wheelRearRightLoc" unique_id=237736503 instance=ExtResource("2_3253y")]
 
 [node name="tire default" parent="wheelRearRight/wheelRearRightLoc" unique_id=731952341 instance=ExtResource("3_u3cyc")]
+
+[node name="SimplifiedCollision" type="CollisionShape3D" parent="." unique_id=155371065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.955, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_m7jmp")
+
+[editable path="x7/collision"]
