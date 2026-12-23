@@ -1,7 +1,8 @@
-"""Staged curved-road builder.
+"""Build curved roads and Boolean-trim their intersections in //map.blend.
 
-Run with Blender's Python. This version intentionally runs STEP 1 only:
-make and display the road cross-section. Later stages are left disabled below.
+Run with Blender's Python. The script keeps eligible source curves, rebuilds
+their road and sidewalk meshes, recalculates normals around Boolean cuts, and
+saves the result back to map.blend.
 """
 import bpy
 import bmesh
@@ -16,6 +17,7 @@ ROAD_B='弯曲道路 B（交叉曲线）'
 GENERATED_SUFFIXES=(' | 生成网格',' | 连接截面网格',' | 人行道左',' | 人行道右',
                     ' | 合并网格',' | 体素融合网格')
 SECTION_NAME='步骤1 | 凹形道路截面'
+MODEL_OUTPUT_SCALE=0.2
 
 # Cross-section points, read from left sidewalk edge to right sidewalk edge
 # and around the underside. X is road width; Z is height.
@@ -240,6 +242,11 @@ def make_raised_cutter(curve_obj,name,half_width=3.2):
     return obj
 
 def subtract_cutter(target,cutter):
+    # Boolean Exact can discard a perfectly separate target when either swept
+    # mesh was built with inconsistent face winding (notably for reversed or
+    # near-vertical source curves). Normalize both closed solids first.
+    recalculate_outside_normals(target)
+    recalculate_outside_normals(cutter)
     bpy.ops.object.select_all(action='DESELECT')
     target.select_set(True); bpy.context.view_layer.objects.active=target
     mod=target.modifiers.new('路口裁切 | Boolean Difference','BOOLEAN')
@@ -340,6 +347,17 @@ section_obj=make_cross_section()
 # ── STEP 2: connect adjacent section copies into the first road ─────────
 road_parts=build_network()
 section_obj.hide_set(True)
+
+# Build intersections at full coordinate size for stable Boolean cuts, then
+# scale each finished road and sidewalk uniformly as the default output size.
+for parts in road_parts.values():
+    for obj in [parts['road']]+parts['sidewalks']:
+        obj.location *= MODEL_OUTPUT_SCALE
+        obj.scale = (MODEL_OUTPUT_SCALE,MODEL_OUTPUT_SCALE,MODEL_OUTPUT_SCALE)
+        obj['Stargrid output scale']=MODEL_OUTPUT_SCALE
+for obj in bpy.data.objects:
+    if obj.type=='CURVE' and obj.name.startswith('弯曲道路 '):
+        obj.hide_set(True)
 
 bpy.ops.object.select_all(action='DESELECT')
 first_road=next(iter(road_parts.values()))['road']
