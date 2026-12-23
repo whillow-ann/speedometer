@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b5dc1mikndl63"
-path="res://.godot/imported/x7Coli.glb-5badc238fc3cf1fce03d0158c131db42.scn"
+path="res://.godot/imported/x7Coli.glb-3aa25fda523c19058ec7e6edfff5ae53.scn"
 
 [deps]
 
-source_file="res://model/vehicle/player/x7Coli.glb"
-dest_files=["res://.godot/imported/x7Coli.glb-5badc238fc3cf1fce03d0158c131db42.scn"]
+source_file="res://model/vehicle/player/x7/x7Coli.glb"
+dest_files=["res://.godot/imported/x7Coli.glb-3aa25fda523c19058ec7e6edfff5ae53.scn"]
 
 [params]
 
