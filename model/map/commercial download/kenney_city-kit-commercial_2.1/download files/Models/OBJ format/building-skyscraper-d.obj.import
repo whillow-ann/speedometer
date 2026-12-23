@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bytwhgbocajwd"
+path="res://.godot/imported/building-skyscraper-d.obj-2b15de2436619a0583d5f2c95b14efbf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/building-skyscraper-d.obj-2b15de2436619a0583d5f2c95b14efbf.mesh"]
+
+source_file="res://model/map/commercial download/kenney_city-kit-commercial_2.1/download files/Models/OBJ format/building-skyscraper-d.obj"
+dest_files=["res://.godot/imported/building-skyscraper-d.obj-2b15de2436619a0583d5f2c95b14efbf.mesh", "res://.godot/imported/building-skyscraper-d.obj-2b15de2436619a0583d5f2c95b14efbf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
