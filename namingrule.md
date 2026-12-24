@@ -1,24 +1,29 @@
-# Git Commit Message Naming Rule
+# Git 提交说明命名规则
 
-## Observed style
+## 默认语言
 
-- Commit titles are short and usually written in English.
-- Most use a project or feature name, often in title case or as a joined name (for example, `Stargrid`, `RoadForge`, `AlpineForge`).
-- A number may be added to distinguish a later version, as in `Blockforge 2.0` or `stargrid 2`.
-- There is no consistent `feat:` / `fix:` prefix or punctuation rule. A few older titles are descriptive phrases or informal notes.
+- 文档默认使用中文，方便阅读。
+- Git commit message 按下面的命名规则填写；用户指定了 message 时，原样使用用户指定的文本。
 
-## Practical rule
+## 何时添加提交记录
 
-Use a concise English project or feature name that describes the completed milestone. For gameplay and vehicle work, name the system or behavior directly (for example, `Vehicle Motor Curve Fundamentals`). Add a version number only when it helps distinguish an iteration. Keep the wording plain and recognizable; follow-up commits can preserve the established project name, such as `stargrid 2`.
+当用户要求添加、提交或推送工作时：
 
-Suggested shape: `<project or feature name> [version]`
+0. 先检查下方表格。若某行已有 `Message`，但 `Commit` 或 `Date` 为空，先查 Git 历史并补上可查到的信息。
+1. 独立程序，或与 Godot 游戏场景编程无关的工作，按项目或功能名命名，使用标题式大小写或连写名称，例如 `Stargrid`、`RoadForge`、`AlpineForge`。
+2. 用户指定了 commit message 时使用指定文本。否则，Godot 游戏场景编程工作按基础字面意思用英文描述功能，例如 `Vehicle Motor Curve Fundamentals`。
+3. 每次都要把 commit message 加入下方表格的 `Message` 栏。提交前 `Commit` 和 `Date` 可以留空。
+4. 推送后从 Git 历史读取并补齐 commit hash 和日期。不得猜测 hash 或日期。
+5. 无论用户要求 include 或 ignore 哪些文件，提交时始终包含 `namingrule.md`。其他文件仍按用户指定的范围处理。
 
-## Existing commit titles
+提交记录按时间倒序排列。当前提交自身的 hash 无法在创建该提交前写入同一个提交；若该行仍为空，之后再次处理此文件时先查历史补齐。
 
-All 14 titles reachable from the current local Git refs, newest first:
+## 提交记录
 
 | Commit | Date | Message |
 | --- | --- | --- |
+|  |  | naming rule update |
+| `ad95614` | 2026-12-25 | Vehicle Commit Naming Rule Update |
 | `a119d9c` | 2026-12-24 | Vehicle Motor Curve Fundamentals |
 | `d18e8f9` | 2026-12-24 | Vehicle Moving Fundamentals |
 | `324bed7` | 2026-12-23 | idk what this is |
