@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="VehicleSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicle_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+vehicle_name = "Base Car"
+mass = 1200.0
+engine_force = 5000.0
+brake_force = 80.0
+steering_limit = 0.42
+steering_speed = 2.5
+wheel_radius = 0.55
+wheel_friction = 4.0
+wheel_roll_influence = 1.0
+front_left_position = Vector3(1.0, -0.5, 1.4)
+front_right_position = Vector3(-1.0, -0.5, 1.4)
+rear_left_position = Vector3(1.0, -0.5, -1.4)
+rear_right_position = Vector3(-1.0, -0.5, -1.4)
+drive_axle = 1

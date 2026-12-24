@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://b5dc1mikndl63" path="res://model/vehicle/player/x7/x7Coli.glb" id="2_u3cyc"]
 [ext_resource type="PackedScene" uid="uid://c61xfj8iy1ltj" path="res://model/rims/tyre/defaultTyre.glb" id="3_u3cyc"]
 [ext_resource type="Script" uid="uid://cysd8js7ouk0i" path="res://vehicle_controller.gd" id="4_controller"]
+[ext_resource type="Script" path="res://output_curve_chart.gd" id="5_curve_chart"]
+[ext_resource type="Resource" path="res://spec/throttle_curve.tres" id="6_curve"]
+[ext_resource type="Resource" path="res://spec/vehicle_weight.tres" id="7_weight"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_m7jmp"]
 points = PackedVector3Array(-1.3833935, -1.0289898, -2.0194738, -1.4987291, -1.3559726, -1.7328653, -1.5234694, -0.19088718, 1.6138959, 5.323617, -1.3085124, 1.7535341, 5.8821697, 0.088635415, -1.7398007, 2.2293756, 0.76039803, -0.89383066, 5.4636927, -1.3085124, -1.7398007, -1.1041172, -1.4482738, 1.8931723, -1.1041172, -0.051125884, -1.7398007, 3.4658072, 0.787966, 0.9318881, 5.8821697, 0.088635415, 1.7535341, 6.410844, -0.73078537, 0.88022375, 6.301522, 0.22839671, -1.1808512, -2.0789492, -1.3730422, -0.97483397, 5.183541, -0.609706, 2.0332072, -1.1041172, -1.4482738, -1.8794389, 5.323617, -0.609706, -2.0194738, 1.9897329, 0.763735, 0.5489833, -0.8298864, -0.32423058, 1.860305, -1.8027458, -0.3301834, -1.4601276, -2.080535, -1.3734634, 0.988939, 6.301522, 0.22839671, 1.1945846, 3.60994, 0.80249316, -0.8056669, 5.323617, 0.088635415, -1.8794389, 6.059921, -1.0887185, -1.2035367, -1.2433176, -1.0289898, 2.0332072, -1.3833935, -0.051125884, -0.6219018, -1.8027458, -0.3301834, 1.473861, -1.1041172, -0.051125884, 1.6138959, 3.7148702, -1.2638681, -1.9331603, 3.7148707, -1.2638683, 1.9468942, 6.413358, -0.7310603, -0.867001)
@@ -36,6 +39,7 @@ albedo_color = Color(0.16, 0.19, 0.22, 1)
 
 [node name="VehicleBody3D" type="VehicleBody3D" parent="." unique_id=1786138764]
 script = ExtResource("4_controller")
+weight_spec = ExtResource("7_weight")
 
 [node name="x7" parent="VehicleBody3D" unique_id=307660945 instance=ExtResource("1_ulcgi")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 1.955)
@@ -153,3 +157,73 @@ theme_override_font_sizes/font_size = 18
 text = "位置：0.00, 0.00, 0.00
 速度：0.0 km/h
 黄箭头指向车头；方向键/WASD驾驶"
+
+[node name="DashboardPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -132.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="DashboardContent" type="VBoxContainer" parent="HUD/DashboardPanel"]
+layout_mode = 2
+
+[node name="GearLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "挡位  1"
+
+[node name="RpmLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "转速  900 rpm"
+
+[node name="RpmBar" type="ProgressBar" parent="HUD/DashboardPanel/DashboardContent"]
+custom_minimum_size = Vector2(250, 20)
+layout_mode = 2
+max_value = 8000.0
+value = 900.0
+show_percentage = false
+
+[node name="ModeLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent"]
+layout_mode = 2
+text = "自动挡（M切换；Q/E手动换挡）"
+
+[node name="DrivetrainPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -450.0
+offset_right = -16.0
+offset_bottom = -306.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="DrivetrainLabel" type="Label" parent="HUD/DrivetrainPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "发动机扭矩：0 N·m\n车轮扭矩：0 N·m\n估算加速度：0.00 m/s²\n车速：0.0 km/h"
+
+[node name="OutputCurveChart" type="Control" parent="HUD"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -300.0
+offset_right = -16.0
+offset_bottom = -148.0
+grow_horizontal = 0
+grow_vertical = 0
+script = ExtResource("5_curve_chart")
+output_curve = ExtResource("6_curve")

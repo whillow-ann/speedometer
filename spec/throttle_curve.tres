@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="OutputCurve" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://output_curve.gd" id="1_curve"]
+
+[resource]
+script = ExtResource("1_curve")
+curve_name = "Base engine"
+points = PackedVector2Array(0, 0.45, 0.2, 0.65, 0.45, 0.83, 0.7, 1, 1, 0.78)
