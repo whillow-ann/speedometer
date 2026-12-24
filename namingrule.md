@@ -15,10 +15,11 @@ Suggested shape: `<project or feature name> [version]`
 
 ## Existing commit titles
 
-All 13 titles reachable from the current local Git refs, newest first:
+All 14 titles reachable from the current local Git refs, newest first:
 
 | Commit | Date | Message |
 | --- | --- | --- |
+| `a119d9c` | 2026-12-24 | Vehicle Motor Curve Fundamentals |
 | `d18e8f9` | 2026-12-24 | Vehicle Moving Fundamentals |
 | `324bed7` | 2026-12-23 | idk what this is |
 | `d74062b` | 2026-12-23 | AlpineForge |
