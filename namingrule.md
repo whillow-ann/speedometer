@@ -22,7 +22,8 @@
 
 | Commit | Date | Message |
 | --- | --- | --- |
-|  |  | Vehicle Air Resistance, Resize and Extra Details |
+|  |  | Stargrid 4.0 TwinTurbo |
+| `ba21a6e` | 2026-12-26 | Vehicle Air Resistance, Resize and Extra Details |
 | `de05581` | 2026-12-25 | naming rule update |
 | `ad95614` | 2026-12-25 | Vehicle Commit Naming Rule Update |
 | `a119d9c` | 2026-12-24 | Vehicle Motor Curve Fundamentals |
