@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="VehicleProfileSpec" format=3 uid="uid://bugta6ioa0883"]
+
+[ext_resource type="Script" uid="uid://bodjfmfosk6us" path="res://scripts/spec/vehicle_profile_spec.gd" id="1_profile"]
+[ext_resource type="Resource" path="res://spec/engines/x7_sport.tres" id="2_engine"]
+
+[resource]
+script = ExtResource("1_profile")
+profile_name = "X7 Sport"
+mass_kg = 1120.0
+peak_engine_torque_nm = 520.0
+vehicle_force_scale = 3.0
+wheel_friction_slip = 5.0
+final_drive_ratio = 3.8
+drivetrain_efficiency = 0.88
+engine_spec = ExtResource("2_engine")

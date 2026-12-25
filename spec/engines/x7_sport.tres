@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EngineCurveSpec" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/spec/engine_curve_spec.gd" id="1_engine"]
+[ext_resource type="Resource" path="res://spec/throttle_curve_sport.tres" id="2_curve"]
+
+[resource]
+script = ExtResource("1_engine")
+engine_name = "X7 Sport"
+torque_curve = ExtResource("2_curve")
+gear_ratios = PackedFloat64Array(0, 3.4, 2.3, 1.7, 1.3, 1.0, 0.82)

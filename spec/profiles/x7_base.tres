@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VehicleProfileSpec" format=3 uid="uid://bqgakj5vi44b1"]
+
+[ext_resource type="Script" uid="uid://bodjfmfosk6us" path="res://scripts/spec/vehicle_profile_spec.gd" id="1_profile"]
+[ext_resource type="Resource" path="res://spec/engines/x7_standard.tres" id="2_engine"]
+
+[resource]
+script = ExtResource("1_profile")
+drag_coefficient = 0.34
+frontal_area_m2 = 1.79
+wheel_radius_m = 0.3331
+peak_engine_torque_nm = 294.22
+suspension_stiffness = 35.0
+final_drive_ratio = 4.1
+engine_spec = ExtResource("2_engine")

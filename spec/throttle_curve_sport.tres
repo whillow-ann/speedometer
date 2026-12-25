@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="OutputCurve" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/spec/output_curve.gd" id="1_curve"]
+
+[resource]
+script = ExtResource("1_curve")
+curve_name = "X7 Sport"
+points = PackedVector2Array(0, 0.55, 0.18, 0.76, 0.4, 0.94, 0.68, 1, 1, 0.82)

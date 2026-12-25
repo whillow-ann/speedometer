@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="OutputCurve" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="OutputCurve" format=3 uid="uid://b0811hwq3dhna"]
 
-[ext_resource type="Script" path="res://output_curve.gd" id="1_curve"]
+[ext_resource type="Script" uid="uid://y72ratleyhss" path="res://scripts/spec/output_curve.gd" id="1_curve"]
 
 [resource]
 script = ExtResource("1_curve")
-curve_name = "Base engine"
-points = PackedVector2Array(0, 0.45, 0.2, 0.65, 0.45, 0.83, 0.7, 1, 1, 0.78)
+curve_name = "X7 Standard"
+points = PackedVector2Array(0, 0.35, 0.125, 0.46, 0.25, 0.68, 0.375, 0.87, 0.5, 0.94, 0.625, 1, 0.75, 0.98, 0.8125, 0.9494893, 0.875, 0.87, 0.9375, 0.78, 1, 0.66)

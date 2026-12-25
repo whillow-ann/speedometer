@@ -4,13 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://daribbgid6gu1" path="res://model/rims/rim8 x7 Standard.glb" id="2_3253y"]
 [ext_resource type="PackedScene" uid="uid://b5dc1mikndl63" path="res://model/vehicle/player/x7/x7Coli.glb" id="2_u3cyc"]
 [ext_resource type="PackedScene" uid="uid://c61xfj8iy1ltj" path="res://model/rims/tyre/defaultTyre.glb" id="3_u3cyc"]
-[ext_resource type="Script" uid="uid://cysd8js7ouk0i" path="res://vehicle_controller.gd" id="4_controller"]
-[ext_resource type="Script" path="res://output_curve_chart.gd" id="5_curve_chart"]
+[ext_resource type="Script" uid="uid://cysd8js7ouk0i" path="res://scripts/vehicle/vehicle_controller.gd" id="4_controller"]
+[ext_resource type="Script" uid="uid://csdamid6ps3xq" path="res://scripts/ui/output_curve_chart.gd" id="5_curve_chart"]
 [ext_resource type="Resource" path="res://spec/throttle_curve.tres" id="6_curve"]
-[ext_resource type="Resource" path="res://spec/vehicle_weight.tres" id="7_weight"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_m7jmp"]
-points = PackedVector3Array(-1.3833935, -1.0289898, -2.0194738, -1.4987291, -1.3559726, -1.7328653, -1.5234694, -0.19088718, 1.6138959, 5.323617, -1.3085124, 1.7535341, 5.8821697, 0.088635415, -1.7398007, 2.2293756, 0.76039803, -0.89383066, 5.4636927, -1.3085124, -1.7398007, -1.1041172, -1.4482738, 1.8931723, -1.1041172, -0.051125884, -1.7398007, 3.4658072, 0.787966, 0.9318881, 5.8821697, 0.088635415, 1.7535341, 6.410844, -0.73078537, 0.88022375, 6.301522, 0.22839671, -1.1808512, -2.0789492, -1.3730422, -0.97483397, 5.183541, -0.609706, 2.0332072, -1.1041172, -1.4482738, -1.8794389, 5.323617, -0.609706, -2.0194738, 1.9897329, 0.763735, 0.5489833, -0.8298864, -0.32423058, 1.860305, -1.8027458, -0.3301834, -1.4601276, -2.080535, -1.3734634, 0.988939, 6.301522, 0.22839671, 1.1945846, 3.60994, 0.80249316, -0.8056669, 5.323617, 0.088635415, -1.8794389, 6.059921, -1.0887185, -1.2035367, -1.2433176, -1.0289898, 2.0332072, -1.3833935, -0.051125884, -0.6219018, -1.8027458, -0.3301834, 1.473861, -1.1041172, -0.051125884, 1.6138959, 3.7148702, -1.2638681, -1.9331603, 3.7148707, -1.2638683, 1.9468942, 6.413358, -0.7310603, -0.867001)
+points = PackedVector3Array(-0.69169676, -0.5144949, -1.0097369, -0.74936455, -0.6779863, -0.86643267, -0.7617347, -0.09544359, 0.80694795, 2.6618085, -0.6542562, 0.87676704, 2.9410849, 0.044317707, -0.86990035, 1.1146878, 0.38019902, -0.44691533, 2.7318463, -0.6542562, -0.86990035, -0.5520586, -0.7241369, 0.94658613, -0.5520586, -0.025562942, -0.86990035, 1.7329036, 0.393983, 0.46594405, 2.9410849, 0.044317707, 0.87676704, 3.205422, -0.36539268, 0.44011188, 3.150761, 0.11419836, -0.5904256, -1.0394746, -0.6865211, -0.48741698, 2.5917704, -0.304853, 1.0166036, -0.5520586, -0.7241369, -0.93971944, 2.6618085, -0.304853, -1.0097369, 0.99486643, 0.3818675, 0.27449164, -0.4149432, -0.16211529, 0.9301525, -0.9013729, -0.1650917, -0.7300638, -1.0402675, -0.6867317, 0.4944695, 3.150761, 0.11419836, 0.5972923, 1.80497, 0.40124658, -0.40283346, 2.6618085, 0.044317707, -0.93971944, 3.0299604, -0.54435927, -0.6017684, -0.6216588, -0.5144949, 1.0166036, -0.69169676, -0.025562942, -0.3109509, -0.9013729, -0.1650917, 0.7369305, -0.5520586, -0.025562942, 0.80694795, 1.8574351, -0.63193405, -0.96658015, 1.8574353, -0.63193417, 0.9734471, 3.206679, -0.36553016, -0.4335005)
 
 [sub_resource type="CylinderMesh" id="DirectionArrowShaft"]
 top_radius = 0.09
@@ -26,82 +25,106 @@ albedo_color = Color(1, 0.82, 0.05, 1)
 size = Vector3(0.14, 0.14, 0.7)
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
-size = Vector3(200, 0.2, 200)
+size = Vector3(100000, 0.2, 100000)
 
 [sub_resource type="PlaneMesh" id="GroundMesh"]
-size = Vector2(200, 200)
+size = Vector2(100000, 100000)
 
-[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
-shading_mode = 0
-albedo_color = Color(0.16, 0.19, 0.22, 1)
+[sub_resource type="Shader" id="GroundGridShader"]
+code = "shader_type spatial;
+render_mode unshaded;
+varying vec3 world_pos;
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+float grid_line(vec2 p, float spacing, float width) {
+	vec2 d = abs(fract(p / spacing + 0.5) - 0.5) * spacing;
+	float dist = min(d.x, d.y);
+	return 1.0 - smoothstep(width, width * 2.0, dist);
+}
+void fragment() {
+	vec2 p = world_pos.xz;
+	float fine = grid_line(p, 10.0, 0.035);
+	float major = grid_line(p, 50.0, 0.10);
+	float center = 1.0 - smoothstep(0.08, 0.18, abs(p.x));
+	ALBEDO = vec3(0.075, 0.105, 0.125);
+	ALBEDO = mix(ALBEDO, vec3(0.16, 0.24, 0.27), fine * 0.75);
+	ALBEDO = mix(ALBEDO, vec3(0.30, 0.43, 0.45), major * 0.9);
+	ALBEDO = mix(ALBEDO, vec3(0.72, 0.62, 0.26), center * 0.9);
+}"
+
+[sub_resource type="ShaderMaterial" id="GroundMaterial"]
+render_priority = 0
+shader = SubResource("GroundGridShader")
 
 [node name="SceneRoot" type="Node3D" unique_id=1370760438]
 
 [node name="VehicleBody3D" type="VehicleBody3D" parent="." unique_id=1786138764]
+linear_damp_mode = 1
+linear_damp = 0.0
 script = ExtResource("4_controller")
-weight_spec = ExtResource("7_weight")
 
 [node name="x7" parent="VehicleBody3D" unique_id=307660945 instance=ExtResource("1_ulcgi")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 1.955)
+transform = Transform3D(0, 0, 0.5, 0, 0.5, 0, -0.5, 0, 0, 0, 0, 0.9775)
 
 [node name="wheelFrontLeft" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1962045588]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6494501, -1.0480053, 2.4225206)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82472503, -0.5240027, 1.2112603)
 use_as_steering = true
 wheel_roll_influence = 1.0
-wheel_radius = 0.55
+wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
 [node name="wheelFrontLeftLoc" type="Node3D" parent="VehicleBody3D/wheelFrontLeft" unique_id=785928728]
-transform = Transform3D(-2.4041263e-08, 0.55, -2.4041263e-08, 0, -2.4041263e-08, -0.55, -0.55, -2.4041263e-08, 1.050876e-15, 0, 0, 0)
+transform = Transform3D(-1.2020632e-08, 0.275, -1.2020632e-08, 0, -1.2020632e-08, -0.275, -0.275, -1.2020632e-08, 5.25438e-16, 0, 0, 0)
 
 [node name="rim8 x7 Standard" parent="VehicleBody3D/wheelFrontLeft/wheelFrontLeftLoc" unique_id=2062909325 instance=ExtResource("2_3253y")]
 
 [node name="tire default" parent="VehicleBody3D/wheelFrontLeft/wheelFrontLeftLoc" unique_id=1119966059 instance=ExtResource("3_u3cyc")]
 
 [node name="wheelFrontRight" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=545201740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.649, -1.048, 2.423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8245, -0.524, 1.2115)
 use_as_steering = true
 wheel_roll_influence = 1.0
-wheel_radius = 0.55
+wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
 [node name="wheelFrontRightLoc" type="Node3D" parent="VehicleBody3D/wheelFrontRight" unique_id=1571298307]
-transform = Transform3D(-2.4041263e-08, -0.55, -2.4041263e-08, 0, -2.4041263e-08, 0.55, -0.55, 2.4041263e-08, 1.050876e-15, 0, 0, 0)
+transform = Transform3D(-1.2020632e-08, -0.275, -1.2020632e-08, 0, -1.2020632e-08, 0.275, -0.275, 1.2020632e-08, 5.25438e-16, 0, 0, 0)
 
 [node name="rim8 x7 Standard" parent="VehicleBody3D/wheelFrontRight/wheelFrontRightLoc" unique_id=1357132619 instance=ExtResource("2_3253y")]
 
 [node name="tire default" parent="VehicleBody3D/wheelFrontRight/wheelFrontRightLoc" unique_id=943155649 instance=ExtResource("3_u3cyc")]
 
 [node name="wheelRearLeft" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=728464272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6494501, -1.0480053, -2.545392)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82472503, -0.5240027, -1.272696)
 use_as_traction = true
 wheel_roll_influence = 1.0
-wheel_radius = 0.55
+wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
 [node name="wheelRearLeftLoc" type="Node3D" parent="VehicleBody3D/wheelRearLeft" unique_id=2077880175]
-transform = Transform3D(-2.4041263e-08, 0.55, -2.4041263e-08, 0, -2.4041263e-08, -0.55, -0.55, -2.4041263e-08, 1.050876e-15, 0, 0, 0)
+transform = Transform3D(-1.2020632e-08, 0.275, -1.2020632e-08, 0, -1.2020632e-08, -0.275, -0.275, -1.2020632e-08, 5.25438e-16, 0, 0, 0)
 
 [node name="rim8 x7 Standard" parent="VehicleBody3D/wheelRearLeft/wheelRearLeftLoc" unique_id=2082474648 instance=ExtResource("2_3253y")]
 
 [node name="tire default" parent="VehicleBody3D/wheelRearLeft/wheelRearLeftLoc" unique_id=1499118390 instance=ExtResource("3_u3cyc")]
 
 [node name="wheelRearRight" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1011805237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.649, -1.048, -2.5449126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8245, -0.524, -1.2724563)
 use_as_traction = true
 wheel_roll_influence = 1.0
-wheel_radius = 0.55
+wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
 [node name="wheelRearRightLoc" type="Node3D" parent="VehicleBody3D/wheelRearRight" unique_id=1243911901]
-transform = Transform3D(-2.4041263e-08, -0.55, -2.4041263e-08, 0, -2.4041263e-08, 0.55, -0.55, 2.4041263e-08, 1.050876e-15, 0, 0, 0)
+transform = Transform3D(-1.2020632e-08, -0.275, -1.2020632e-08, 0, -1.2020632e-08, 0.275, -0.275, 1.2020632e-08, 5.25438e-16, 0, 0, 0)
 
 [node name="rim8 x7 Standard" parent="VehicleBody3D/wheelRearRight/wheelRearRightLoc" unique_id=237736503 instance=ExtResource("2_3253y")]
 
 [node name="tire default" parent="VehicleBody3D/wheelRearRight/wheelRearRightLoc" unique_id=731952341 instance=ExtResource("3_u3cyc")]
 
 [node name="SimplifiedCollision" type="CollisionShape3D" parent="VehicleBody3D" unique_id=155371065]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 1.955)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0.9775)
 shape = SubResource("ConvexPolygonShape3D_m7jmp")
 
 [node name="DirectionArrow" type="Node3D" parent="VehicleBody3D" unique_id=1624341445]
@@ -132,12 +155,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9, 0)
 shape = SubResource("GroundShape")
 
 [node name="GroundSurface" type="MeshInstance3D" parent="Ground" unique_id=1363341191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020999432, -4.494532, 0.0063681602)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 mesh = SubResource("GroundMesh")
 surface_material_override/0 = SubResource("GroundMaterial")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1639144729]
-transform = Transform3D(-1, 8.742278e-08, 0, 8.2150535e-08, 0.9396926, 0.3420202, 2.9900356e-08, 0.3420202, -0.9396926, 0, 5, -10.693)
+transform = Transform3D(-1, 8.742278e-08, 0, 8.2150535e-08, 0.9396926, 0.3420202, 2.9900356e-08, 0.3420202, -0.9396926, 0, 2.5, -5.346)
 current = true
 
 [node name="SideCamera3D" type="Camera3D" parent="." unique_id=1549955594]
@@ -158,7 +181,7 @@ text = "位置：0.00, 0.00, 0.00
 速度：0.0 km/h
 黄箭头指向车头；方向键/WASD驾驶"
 
-[node name="DashboardPanel" type="PanelContainer" parent="HUD"]
+[node name="DashboardPanel" type="PanelContainer" parent="HUD" unique_id=1002413431]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -171,49 +194,55 @@ offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="DashboardContent" type="VBoxContainer" parent="HUD/DashboardPanel"]
+[node name="DashboardContent" type="VBoxContainer" parent="HUD/DashboardPanel" unique_id=844894695]
 layout_mode = 2
 
-[node name="GearLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "挡位  1"
-
-[node name="RpmLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent"]
+[node name="GearLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent" unique_id=1823496451]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
+text = "挡位  1"
+
+[node name="RpmLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent" unique_id=2017796674]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
 text = "转速  900 rpm"
 
-[node name="RpmBar" type="ProgressBar" parent="HUD/DashboardPanel/DashboardContent"]
+[node name="RpmBar" type="ProgressBar" parent="HUD/DashboardPanel/DashboardContent" unique_id=220063826]
 custom_minimum_size = Vector2(250, 20)
 layout_mode = 2
 max_value = 8000.0
 value = 900.0
 show_percentage = false
 
-[node name="ModeLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent"]
+[node name="ModeLabel" type="Label" parent="HUD/DashboardPanel/DashboardContent" unique_id=434191336]
 layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "自动挡（M切换；Q/E手动换挡）"
 
-[node name="DrivetrainPanel" type="PanelContainer" parent="HUD"]
+[node name="DrivetrainPanel" type="PanelContainer" parent="HUD" unique_id=356990935]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -300.0
-offset_top = -450.0
+offset_top = -560.0
 offset_right = -16.0
 offset_bottom = -306.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="DrivetrainLabel" type="Label" parent="HUD/DrivetrainPanel"]
+[node name="DrivetrainLabel" type="Label" parent="HUD/DrivetrainPanel" unique_id=983951583]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "发动机扭矩：0 N·m\n车轮扭矩：0 N·m\n估算加速度：0.00 m/s²\n车速：0.0 km/h"
+theme_override_constants/line_spacing = 1
+theme_override_font_sizes/font_size = 13
+text = "发动机扭矩：0 N·m
+车轮扭矩：0 N·m
+估算加速度：0.00 m/s²
+车速：0.0 km/h"
 
-[node name="OutputCurveChart" type="Control" parent="HUD"]
+[node name="OutputCurveChart" type="Control" parent="HUD" unique_id=1796878570]
+layout_mode = 3
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
