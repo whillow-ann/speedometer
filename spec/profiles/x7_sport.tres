@@ -10,6 +10,7 @@ mass_kg = 1120.0
 peak_engine_torque_nm = 520.0
 vehicle_force_scale = 3.0
 wheel_friction_slip = 5.0
+suspension_stiffness = 5.88
 final_drive_ratio = 3.8
 drivetrain_efficiency = 0.88
 engine_spec = ExtResource("2_engine")

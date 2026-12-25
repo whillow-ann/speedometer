@@ -9,20 +9,21 @@
 
 当用户要求添加、提交或推送工作时：
 
-0. 先检查下方表格。若某行已有 `Message`，但 `Commit` 或 `Date` 为空，先查 Git 历史并补上可查到的信息。
+0. 先检查下方表格。若某行已有 `Message`，但 `Commit` 或 `Date` 为空，先查询 GitHub 目标分支的最新历史。只有确认该提交已在远端分支中，才补齐哈希和日期。若仅在本地提交、尚未推送，或无法核实远端状态，保持该行不变。
 1. 独立程序，或与 Godot 游戏场景编程无关的工作，按项目或功能名命名，使用标题式大小写或连写名称，例如 `Stargrid`、`RoadForge`、`AlpineForge`。
 2. 用户指定了 commit message 时使用指定文本。否则，Godot 游戏场景编程工作按基础字面意思用英文描述功能，例如 `Vehicle Motor Curve Fundamentals`。
 3. 每次都要把 commit message 加入下方表格的 `Message` 栏。提交前 `Commit` 和 `Date` 可以留空。
-4. 推送后从 Git 历史读取并补齐 commit hash 和日期。不得猜测 hash 或日期。
+4. （可选）推送后按第 0 条核实 GitHub 记录，使用已确认提交的短哈希和制作日期补齐表格。不得猜测哈希或日期。
 5. 无论用户要求 include 或 ignore 哪些文件，提交时始终包含 `namingrule.md`。其他文件仍按用户指定的范围处理。
 
-提交记录按时间倒序排列。当前提交自身的 hash 无法在创建该提交前写入同一个提交；若该行仍为空，之后再次处理此文件时先查历史补齐。
+提交记录按时间倒序排列。新提交先记录消息，哈希和日期留空，后续按第 0 条补齐。
 
 ## 提交记录
 
 | Commit | Date | Message |
 | --- | --- | --- |
-|  |  | Stargrid 4.0 TwinTurbo |
+|  |  | Vehicle Tokyo Drift |
+| `cabbd76` | 2026-12-26 | Stargrid 4.0 TwinTurbo |
 | `ba21a6e` | 2026-12-26 | Vehicle Air Resistance, Resize and Extra Details |
 | `de05581` | 2026-12-25 | naming rule update |
 | `ad95614` | 2026-12-25 | Vehicle Commit Naming Rule Update |

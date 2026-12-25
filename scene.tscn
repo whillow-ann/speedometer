@@ -70,7 +70,7 @@ transform = Transform3D(0, 0, 0.5, 0, 0.5, 0, -0.5, 0, 0, 0, 0, 0.9775)
 [node name="wheelFrontLeft" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1962045588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82472503, -0.5240027, 1.2112603)
 use_as_steering = true
-wheel_roll_influence = 1.0
+wheel_roll_influence = 0.25
 wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
@@ -84,7 +84,7 @@ transform = Transform3D(-1.2020632e-08, 0.275, -1.2020632e-08, 0, -1.2020632e-08
 [node name="wheelFrontRight" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=545201740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8245, -0.524, 1.2115)
 use_as_steering = true
-wheel_roll_influence = 1.0
+wheel_roll_influence = 0.25
 wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
@@ -98,7 +98,7 @@ transform = Transform3D(-1.2020632e-08, -0.275, -1.2020632e-08, 0, -1.2020632e-0
 [node name="wheelRearLeft" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=728464272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82472503, -0.5240027, -1.272696)
 use_as_traction = true
-wheel_roll_influence = 1.0
+wheel_roll_influence = 0.25
 wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
@@ -112,7 +112,7 @@ transform = Transform3D(-1.2020632e-08, 0.275, -1.2020632e-08, 0, -1.2020632e-08
 [node name="wheelRearRight" type="VehicleWheel3D" parent="VehicleBody3D" unique_id=1011805237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8245, -0.524, -1.2724563)
 use_as_traction = true
-wheel_roll_influence = 1.0
+wheel_roll_influence = 0.25
 wheel_radius = 0.3331
 wheel_friction_slip = 4.0
 
@@ -122,6 +122,10 @@ transform = Transform3D(-1.2020632e-08, -0.275, -1.2020632e-08, 0, -1.2020632e-0
 [node name="rim8 x7 Standard" parent="VehicleBody3D/wheelRearRight/wheelRearRightLoc" unique_id=237736503 instance=ExtResource("2_3253y")]
 
 [node name="tire default" parent="VehicleBody3D/wheelRearRight/wheelRearRightLoc" unique_id=731952341 instance=ExtResource("3_u3cyc")]
+
+[node name="CenterOfMass" type="Marker3D" parent="VehicleBody3D"]
+position = Vector3(0, -0.45, 0)
+gizmo_extents = 0.35
 
 [node name="SimplifiedCollision" type="CollisionShape3D" parent="VehicleBody3D" unique_id=155371065]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0.9775)
